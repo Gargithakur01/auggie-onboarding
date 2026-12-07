@@ -6,8 +6,20 @@ It is written so that **an AI tool can run it for you** (Auggie, Claude Code, Co
 
 ## Quick start
 
-1. Connect to the **Harness VPN** (the installer and npm registry are internal).
-2. Clone or copy this folder somewhere, for example `~/auggie-onboarding`.
+**Before you start (do this first):**
+
+- **Request administrator access on your Mac.** The Auggie IDE installs into `/Applications`, which needs your macOS user to be in the `admin` group. On a managed Mac you are often not, and the install fails with `ditto: /Applications/Auggie.app: Permission denied`. Ask IT for **temporary admin rights** (or have an admin elevate you) *before* installing, then open a **new** terminal and check that `id` lists `80(admin)`. You do **not** need `sudo`, and you should not run the installer with `sudo`. Admin is only needed for the install step and can be removed afterwards.
+- Connect to the **Harness VPN** (the installer and npm registry are internal).
+- Have at least ~8 GiB free disk.
+
+Then:
+
+1. Clone this repo anywhere you like and `cd` into it:
+   ```bash
+   git clone https://github.com/Gargithakur01/auggie-onboarding.git
+   cd auggie-onboarding
+   ```
+2. Run the steps below from that folder (all paths are relative to it).
 3. Open any AI coding tool in that folder and say:
 
    > Follow `SKILL.md` in this folder to onboard me from Cursor to Auggie. Ask before changing anything.
@@ -57,7 +69,7 @@ It is written so that **an AI tool can run it for you** (Auggie, Claude Code, Co
 - The IDE only scans for these chats at startup: **fully quit** (Auggie -> Quit Auggie) and reopen after syncing.
 - Path-scoped Cursor rules (`globs:`) become always-on rules, because Auggie rules have no globs.
 - Expired tokens in MCP servers (Slack, Harness PATs) are credential issues, not migration bugs; regenerate them.
-- `setup_auggie.sh --user-install` (for users without admin rights) is unverified.
+- Admin rights are required for the standard install. `setup_auggie.sh --user-install` (install to `~/Applications` without admin) is unverified, so request admin first.
 - macOS only so far.
 
 ## Links and sources

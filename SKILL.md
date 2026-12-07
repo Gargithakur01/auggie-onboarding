@@ -32,7 +32,7 @@ bundled/cursor-chat-history/   skill that lets Auggie search/continue old Cursor
 | Slack `#feedback-auggie-ide` | Ask here for install problems, the IDE sidebar and `--user-install` | Phase 1 troubleshooting, 2.1 |
 | Slack channel shared during this setup | https://grid-harness.enterprise.slack.com/archives/C0CJ2S97MHP | Team discussion/announcements for the migration (name not verified; needs Slack access) |
 
-Below, `$PKG` means the folder containing this file.
+Below, `$PKG` means the folder containing this file (wherever the user cloned or copied it). Set it once per terminal: `export PKG="$(pwd)"` while inside that folder.
 
 ## Rules for the executor (AI or human)
 
@@ -45,13 +45,18 @@ Below, `$PKG` means the folder containing this file.
 7. Prefer `--dry-run` first for anything that writes, and show the user the summary.
 8. Do not use `sudo` with `curl | bash`. If admin rights are needed, see Phase 1 troubleshooting.
 
-Prerequisites: macOS, **Harness VPN connected** (the registry and installer are internal), git, Node >= 22.13 (only for the migrator; the scripts find it via nvm or Homebrew; if missing: `brew install node@22` or `nvm install 22`).
+**Prerequisites (confirm each with the user before Phase 1):**
+
+- **Administrator access on the Mac, requested BEFORE installing.** The IDE installs to `/Applications`, which needs the user to be in the macOS `admin` group; on managed Macs they usually are not. Tell the user to request **temporary admin rights from IT** (or have an admin elevate them), then open a **new terminal** and confirm `id` shows `80(admin)`. Never run the installer with `sudo`. Admin is only needed for the install step.
+- macOS, **Harness VPN connected** (the registry and installer are internal), git, Node >= 22.13 (only for the migrator; the scripts find it via nvm or Homebrew; if missing: `brew install node@22` or `nvm install 22`).
 
 ---
 
 # PHASE 1: Install and verify Auggie
 
 ## 1.1 Pre-flight (read-only)
+
+First ask: "Do you have administrator access on this Mac?" If not, stop and have them request it (see Prerequisites) before running anything below.
 
 ```bash
 bash "$PKG/scripts/setup_auggie.sh" --check-only

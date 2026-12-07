@@ -3,7 +3,7 @@
 # Useful for skills, agents or docs you wrote and never committed. Read-only: never applies a stash.
 #
 #   find_in_stashes.sh <repo> <path-regex>
-#   find_in_stashes.sh ~/harness-core 'skills/.*SKILL.md'
+#   find_in_stashes.sh <path-to-repo> 'skills/.*SKILL.md'
 #
 # To extract one stash's untracked files WITHOUT applying it (<n> = stash number):
 #   cd <repo> && git archive 'stash@{<n>}^3' <path> | tar -x -C /tmp/
