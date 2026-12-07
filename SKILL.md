@@ -52,6 +52,12 @@ Below, `$PKG` means the folder containing this file (wherever the user cloned or
 
 ---
 
+# FASTEST PATH: automated run
+
+From this folder, `./onboard.sh --dry-run` (preview) then `./onboard.sh` (or `--yes` to skip questions) performs Phase 1 and Phase 2 below end to end, including repo auto-detection, secrets cleanup, skill validation, quitting/relaunching the IDE and registering chats in the sidebar. As an executor, **prefer running `onboard.sh` and then verifying with 2.5/2.6** instead of running each step by hand; fall back to the manual steps if it stops. It only needs the user for: admin rights, IDE sign-in, quitting the IDE, expired tokens, reviewing repo branches. Read its `[todo]` summary to the user.
+
+---
+
 # PHASE 1: Install and verify Auggie
 
 ## 1.1 Pre-flight (read-only)
@@ -157,6 +163,8 @@ mkdir -p ~/.augment/skills && cp -R "$PKG/bundled/cursor-chat-history" ~/.augmen
 It provides `search`, `recent` and `show` over the imported sessions, the ledger and the Markdown archive. It is read-only.
 
 ### Make the chats show in the IDE sidebar
+
+Newer migrator versions (0.1.3+) include `ide`: with the IDE quit, `bash "$PKG/scripts/run_migrator.sh" ide --yes` does the same as the script below (copy flat, refresh >25-day-old chats, set `showExternal`). `onboard.sh` uses it and falls back to `sync_chats_to_ide.py` on older versions.
 
 Source: [Getting Migrated Cursor Chats Into the Auggie IDE Sidebar](https://harness.atlassian.net/wiki/spaces/~712020a323d9d3846c4f4a8f9f72d69d052f14/pages/24501289410/Getting+Migrated+Cursor+Chats+Into+the+Auggie+IDE+Sidebar) by Kinshuk Bansal. `scripts/sync_chats_to_ide.py` automates its Steps 2 to 4 (Step 1 is the per-project re-import below; Steps 5 and 6 are the quit/reopen and log check). Tested by the guide with `@harness-pipe/cursor-to-auggie` 0.1.1 and bundled CLI 1.3.0-prerelease; re-verify if versions differ.
 

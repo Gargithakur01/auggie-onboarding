@@ -19,25 +19,28 @@ Then:
    git clone https://github.com/Gargithakur01/auggie-onboarding.git
    cd auggie-onboarding
    ```
-2. Run the steps below from that folder (all paths are relative to it).
-3. Open any AI coding tool in that folder and say:
-
-   > Follow `SKILL.md` in this folder to onboard me from Cursor to Auggie. Ask before changing anything.
-
-   Or do it by hand, in this order:
-
+2. Run the one-command onboarding:
    ```bash
-   # Phase 1: install Auggie
-   bash scripts/setup_auggie.sh --check-only
-   bash scripts/setup_auggie.sh
-
-   # Phase 2: migrate (see SKILL.md for every flag and the reasoning)
-   bash scripts/run_migrator.sh inspect --all
-   bash scripts/run_migrator.sh chats --all --include-subagents --include-archived --dry-run
-   python3 scripts/export_unimported_chats.py --dry-run
-   # quit the Auggie IDE fully, then:
-   python3 scripts/sync_chats_to_ide.py --dry-run --refresh-old
+   ./onboard.sh --dry-run      # safe preview first: writes nothing
+   ./onboard.sh                # real run: asks before risky steps
+   ./onboard.sh --yes          # real run, no questions
    ```
+   It installs Auggie (if missing), imports your Cursor chats, saves the ones the tool can't import as Markdown, migrates MCP servers/hooks/user config, moves secrets out of plain text, auto-detects your repos with Cursor config and migrates each on a local branch, fixes skill files, quits/relaunches the IDE and registers the chats in the sidebar. It is rerunnable and skips finished steps. Log: `~/.augment/onboarding-<timestamp>.log`.
+
+   **You are only needed for:** getting admin rights before the install, signing in to Auggie once, agreeing to quit the IDE (or `--yes`), regenerating expired MCP tokens, and reviewing repo branches. Useful flags: `--skip-install`, `--skip-chats`, `--skip-user`, `--skip-repos`, `--repos "<path> <path>"`, `--allow-dirty`, `--no-launch`. See `./onboard.sh --help`.
+
+Prefer an AI to drive it? Open any AI coding tool in this folder and say:
+
+> Follow `SKILL.md` in this folder to onboard me from Cursor to Auggie. Ask before changing anything.
+
+The individual steps are also runnable by hand (details and reasoning in `SKILL.md`):
+
+```bash
+bash scripts/setup_auggie.sh --check-only && bash scripts/setup_auggie.sh
+bash scripts/run_migrator.sh inspect --all
+bash scripts/run_migrator.sh chats --all --include-subagents --include-archived --no-ide --dry-run
+bash scripts/run_migrator.sh ide --dry-run      # newer migrator versions; else scripts/sync_chats_to_ide.py
+```
 
 `SKILL.md` is the source of truth. This README only orients you.
 
@@ -45,6 +48,7 @@ Then:
 
 | File | Purpose |
 |---|---|
+| `onboard.sh` | **Start here.** Runs the whole onboarding (both phases) with confirmations, dry-run and `--yes` modes |
 | `SKILL.md` | The complete guide: executor rules, Phase 1 (install), Phase 2 (migrate), verification, checklist, undo |
 | `scripts/setup_auggie.sh` | Pre-flight checks (VPN, disk, Node, permissions), installs the IDE, adds an `auggie` shell function. `--check-only` is read-only |
 | `scripts/run_migrator.sh` | Runs the official `@harness-pipe/cursor-to-auggie` tool with a suitable Node and the Harness registry, without touching your npm config |
@@ -82,4 +86,4 @@ Then:
 
 ## Maintaining this kit
 
-Put it in a git repo so fixes reach everyone. When the IDE or `cursor-to-auggie` versions change, re-test `sync_chats_to_ide.py` first; it depends on the IDE's undocumented session folder and 30-day rule. Tested with `cursor-to-auggie` 0.1.1 and Auggie IDE with bundled CLI 1.3.0-prerelease.
+Put it in a git repo so fixes reach everyone. When the IDE or `cursor-to-auggie` versions change, re-test `sync_chats_to_ide.py` first; it depends on the IDE's undocumented session folder and 30-day rule. `onboard.sh` was developed against `cursor-to-auggie` 0.1.3 (which has the `ide` command) and Auggie IDE with bundled CLI 1.3.0-prerelease; the Confluence guide was written for 0.1.1. On older migrator versions `onboard.sh` falls back to `scripts/sync_chats_to_ide.py`.
