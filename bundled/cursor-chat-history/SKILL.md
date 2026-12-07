@@ -26,7 +26,7 @@ Use the helper script. It searches titles and message text across both the sessi
 S=~/.augment/skills/cursor-chat-history/find_chats.py
 
 python3 $S search <keyword> [<keyword> ...]            # all keywords must match
-python3 $S search kaniko cert --repo drone-kaniko      # narrow by repo or workspace name
+python3 $S search <keyword> <keyword> --repo <repo-name>     # narrow by repo or workspace name
 python3 $S search buildkit gcp --since 2026-06-01      # narrow by date
 python3 $S search CI-26300 --titles-only               # fast, titles only
 python3 $S recent --repo <repo-folder-name> --limit 20       # newest chats
@@ -53,7 +53,7 @@ python3 $S show <path> --from-msg 40 --max-chars 15000 # page through a long cha
 
 ## Examples
 
-- "Continue the Kaniko image vulnerability chat": `search kaniko vulnerability`, pick the match, `show` its start and end, summarise, ask what to do next.
+- "Continue my chat about the image vulnerability fix": `search image vulnerability`, pick the match, `show` its start and end, summarise, ask what to do next.
 - "What did we conclude about the git clone file_paths bug?": `search git clone file_paths --titles-only`, then `show <path> --tail`.
 - "Find that PagerDuty alert investigation from the runner repo": `search pagerduty --repo runner`.
 
