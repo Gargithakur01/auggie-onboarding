@@ -54,7 +54,7 @@ Below, `$PKG` means the folder containing this file (wherever the user cloned or
 
 # FASTEST PATH: automated run
 
-From this folder, `./onboard.sh --dry-run` (preview) then `./onboard.sh` (or `--yes` to skip questions) performs Phase 1 and Phase 2 below end to end, including repo auto-detection, secrets cleanup, skill validation, quitting/relaunching the IDE and registering chats in the sidebar. As an executor, **prefer running `onboard.sh` and then verifying with 2.5/2.6** instead of running each step by hand; fall back to the manual steps if it stops. It only needs the user for: admin rights, IDE sign-in, quitting the IDE, expired tokens, reviewing repo branches. Read its `[todo]` summary to the user.
+From this folder, `./onboard.sh --dry-run` (preview) then `./onboard.sh` (or `--yes` to skip questions) performs Phase 1 and Phase 2 below end to end, including repo auto-detection, secrets cleanup, skill validation, quitting/relaunching the IDE and registering chats in the sidebar. As an executor, **prefer running `onboard.sh` and then verifying with 2.5/2.6** instead of running each step by hand; fall back to the manual steps if it stops. You have no interactive terminal, so pass `--yes` for the real run (after the user agrees to the dry-run summary), otherwise every confirmation auto-declines. If you are running inside the Auggie IDE, `onboard.sh` detects it and does not quit the IDE; tell the user to run `./onboard.sh --skip-install --skip-chats --skip-user --skip-repos --yes` from Terminal.app afterwards. It only needs the user for: admin rights, IDE sign-in, quitting the IDE, expired tokens, reviewing repo branches. Read its `[todo]` summary to the user.
 
 ---
 

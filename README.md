@@ -29,9 +29,11 @@ Then:
 
    **You are only needed for:** getting admin rights before the install, signing in to Auggie once, agreeing to quit the IDE (or `--yes`), regenerating expired MCP tokens, and reviewing repo branches. Useful flags: `--skip-install`, `--skip-chats`, `--skip-user`, `--skip-repos`, `--repos "<path> <path>"`, `--allow-dirty`, `--no-launch`. See `./onboard.sh --help`.
 
-Prefer an AI to drive it? Open any AI coding tool in this folder and say:
+**Prefer an AI to do it for you?** Open any AI coding tool (Auggie, Claude Code, Codex, Copilot, Gemini, ...) in this folder and paste:
 
-> Follow `SKILL.md` in this folder to onboard me from Cursor to Auggie. Ask before changing anything.
+> Onboard me from Cursor to Auggie using this repo. Read AGENTS.md and SKILL.md, then run the onboarding.
+
+Tools that auto-read `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md` will pick up the flow by themselves; for the rest, the prompt above is enough. The AI will ask whether you have admin access, preview with `--dry-run`, run `./onboard.sh --yes` after your OK, and report what still needs you. If it runs inside the Auggie IDE it will not quit the IDE (that would end its own session) and will tell you to finish the last step from Terminal.app.
 
 The individual steps are also runnable by hand (details and reasoning in `SKILL.md`):
 
@@ -48,6 +50,7 @@ bash scripts/run_migrator.sh ide --dry-run      # newer migrator versions; else 
 
 | File | Purpose |
 |---|---|
+| `AGENTS.md` / `CLAUDE.md` / `.github/copilot-instructions.md` | Auto-read entry points that make any AI tool follow `SKILL.md` and run `onboard.sh` |
 | `onboard.sh` | **Start here.** Runs the whole onboarding (both phases) with confirmations, dry-run and `--yes` modes |
 | `SKILL.md` | The complete guide: executor rules, Phase 1 (install), Phase 2 (migrate), verification, checklist, undo |
 | `scripts/setup_auggie.sh` | Pre-flight checks (VPN, disk, Node, permissions), installs the IDE, adds an `auggie` shell function. `--check-only` is read-only |

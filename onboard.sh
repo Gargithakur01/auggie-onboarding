@@ -72,6 +72,16 @@ summary() {
 
 migrator() { bash "$S/run_migrator.sh" "$@"; }
 ide_running() { pgrep -f 'MacOS/Auggie$' >/dev/null 2>&1; }
+# True when this script runs inside an Auggie IDE terminal/agent: quitting the IDE would kill us (and the AI driving us).
+inside_ide() {
+  local p=$$ c n=0
+  while [ -n "$p" ] && [ "$p" -gt 1 ] 2>/dev/null && [ $n -lt 40 ]; do
+    c="$(ps -o comm= -p "$p" 2>/dev/null)"   # executable path only, not args
+    case "$c" in *Auggie.app/Contents/*) return 0;; esac
+    p="$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')"; n=$((n+1))
+  done
+  return 1
+}
 IDE_APP=""; for p in /Applications/Auggie.app "$HOME/Applications/Auggie.app"; do [ -d "$p" ] && IDE_APP="$p" && break; done
 
 # ---------------------------------------------------------------- Phase 1
@@ -191,6 +201,9 @@ if [ "$SKIP_IDE" = 1 ] || [ -z "$IDE_APP" ]; then info "IDE sidebar sync skipped
   say "Show chats in the IDE sidebar"
   if [ "$DRY" = 1 ]; then
     migrator ide --dry-run 2>&1 | tail -12
+  elif inside_ide; then
+    warn "Running inside the Auggie IDE: not quitting it (that would end this session)."
+    todo "Open Terminal.app (outside the IDE), cd to this repo and run: ./onboard.sh --skip-install --skip-chats --skip-user --skip-repos --yes   (it quits the IDE, registers your chats in the sidebar and relaunches it). Or quit Auggie yourself and run: bash scripts/run_migrator.sh ide --yes"
   else
     if ide_running; then
       if confirm "The Auggie IDE is running and must be fully quit to register chats. Quit it now?"; then
